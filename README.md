@@ -6,7 +6,7 @@ ones are thirsty today. Built as the project for the course **Континуир
 ## Architecture
 
 ```
-Browser ──► frontend (HTML/JS) ──► backend (Node.js + Express, :5000) ──► MongoDB (:27017)
+Browser ──► frontend (HTML/JS) ──► backend (Node.js + Express, :5001) ──► MongoDB (:27017)
 ```
 
 ### API
@@ -26,7 +26,7 @@ Needs Node.js and a MongoDB running on `localhost:27017`.
 ```bash
 cd backend
 npm install
-npm start            # API on http://localhost:5000
+npm start            # API on http://localhost:5001
 ```
 
 In a second terminal, serve the frontend:
@@ -38,7 +38,7 @@ python -m http.server 8080
 
 Open http://localhost:8080
 
-Configuration (environment variables): `PORT` (default `5000`) and `MONGO_URI` (default `mongodb://localhost:27017/plantpal`).
+Configuration (environment variables): `PORT` (default `5001`) and `MONGO_URI` (default `mongodb://localhost:27017/plantpal`).
 
 ## Progress
 

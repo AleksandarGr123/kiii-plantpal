@@ -5,7 +5,7 @@ const plantRoutes = require('./routes/plants');
 
 // All configuration comes from environment variables.
 // Later, Docker Compose and Kubernetes (ConfigMap / Secret) will set these.
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/plantpal';
 
 const app = express();
