@@ -4,24 +4,23 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const plantSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true },        // "Monstera in the living room"
-    species: { type: String, default: '', trim: true },         // "Monstera deliciosa"
-    location: { type: String, default: '', trim: true },        // "Living room"
-    waterEveryDays: { type: Number, required: true, min: 1 },   // watering interval
+    name: { type: String, required: true, trim: true },
+    species: { type: String, default: '', trim: true },
+    location: { type: String, default: '', trim: true },
+    waterEveryDays: { type: Number, required: true, min: 1 },
     lastWatered: { type: Date, default: Date.now }
   },
   {
-    timestamps: true,               // adds createdAt / updatedAt
-    toJSON: { virtuals: true }      // include the computed fields below in API responses
+    timestamps: true,
+    toJSON: { virtuals: true }
   }
 );
 
-// Computed (not stored in MongoDB): when the plant needs water next
+// Computed on read, not stored in MongoDB
 plantSchema.virtual('nextWatering').get(function () {
   return new Date(this.lastWatered.getTime() + this.waterEveryDays * DAY_MS);
 });
 
-// Computed: does it need water now?
 plantSchema.virtual('isThirsty').get(function () {
   return this.nextWatering <= new Date();
 });

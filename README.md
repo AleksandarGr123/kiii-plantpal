@@ -44,7 +44,7 @@ Configuration (environment variables): `PORT` (default `5001`) and `MONGO_URI` (
 
 - [x] App (frontend, backend, MongoDB)
 - [ ] Public git repository
-- [ ] Dockerfiles
+- [x] Dockerfiles
 - [ ] Docker Compose
 - [ ] CI pipeline → Docker Hub
 - [ ] Kubernetes: MongoDB StatefulSet + Secret/ConfigMap
