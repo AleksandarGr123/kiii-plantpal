@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantPal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🌱 PlantPal</h1>
+    <p id="summary">Loading…</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add a plant</h2>
+      <form id="plant-form">
+        <input id="name" placeholder="Name (e.g. Big Monstera)" required />
+        <input id="species" placeholder="Species (optional)" />
+        <input id="location" placeholder="Location (e.g. Bedroom window)" />
+        <label>Water every <input id="every" type="number" min="1" value="7" required /> days</label>
+        <button type="submit">Add plant</button>
+      </form>
+    </section>
+
+    <section id="plant-list"></section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
