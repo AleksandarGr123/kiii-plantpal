@@ -19,7 +19,16 @@ Browser ──► frontend (HTML/JS) ──► backend (Node.js + Express, :5001
 | POST | `/api/plants/:id/water` | Mark as watered now |
 | DELETE | `/api/plants/:id` | Remove a plant |
 
-## Run locally (no Docker yet)
+## Run with Docker Compose
+
+```bash
+cp .env.example .env     # then set a real MONGO_PASSWORD
+docker compose up -d --build
+```
+
+Open http://localhost:8080. Stop with `docker compose down` (data is kept in the `mongo-data` volume; `down -v` deletes it).
+
+## Run locally without Docker
 
 Needs Node.js and a MongoDB running on `localhost:27017`.
 
@@ -43,9 +52,9 @@ Configuration (environment variables): `PORT` (default `5001`) and `MONGO_URI` (
 ## Progress
 
 - [x] App (frontend, backend, MongoDB)
-- [ ] Public git repository
+- [x] Public git repository
 - [x] Dockerfiles
-- [ ] Docker Compose
+- [x] Docker Compose
 - [ ] CI pipeline → Docker Hub
 - [ ] Kubernetes: MongoDB StatefulSet + Secret/ConfigMap
 - [ ] Kubernetes: Deployments, Services, Ingress
