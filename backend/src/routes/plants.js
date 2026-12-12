@@ -25,7 +25,7 @@ router.post('/:id/water', async (req, res) => {
   const plant = await Plant.findByIdAndUpdate(
     req.params.id,
     { lastWatered: new Date() },
-    { new: true }
+    { returnDocument: 'after' }
   ).catch(() => null);
   if (!plant) return res.status(404).json({ error: 'Plant not found' });
   res.json(plant);

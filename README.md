@@ -28,6 +28,15 @@ docker compose up -d --build
 
 Open http://localhost:8080. Stop with `docker compose down` (data is kept in the `mongo-data` volume; `down -v` deletes it).
 
+## CI (GitHub Actions)
+
+On every push and pull request to `main`, [.github/workflows/ci.yml](.github/workflows/ci.yml) starts the whole stack with
+Docker Compose and runs [scripts/smoke-test.sh](scripts/smoke-test.sh) against it. On pushes to `main`, if the test
+passes, both images are pushed to Docker Hub as `<user>/plantpal-backend` and `<user>/plantpal-frontend`, tagged with
+the short commit SHA and `latest`.
+
+Required repository secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`.
+
 ## Run locally without Docker
 
 Needs Node.js and a MongoDB running on `localhost:27017`.
@@ -55,7 +64,7 @@ Configuration (environment variables): `PORT` (default `5001`) and `MONGO_URI` (
 - [x] Public git repository
 - [x] Dockerfiles
 - [x] Docker Compose
-- [ ] CI pipeline → Docker Hub
+- [x] CI pipeline → Docker Hub
 - [ ] Kubernetes: MongoDB StatefulSet + Secret/ConfigMap
 - [ ] Kubernetes: Deployments, Services, Ingress
 - [ ] Demo in its own namespace
