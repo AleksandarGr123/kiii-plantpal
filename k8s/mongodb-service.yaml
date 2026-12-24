@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: plantpal
+  labels:
+    app.kubernetes.io/name: mongodb
+    app.kubernetes.io/part-of: plantpal
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: mongodb
+  ports:
+    - name: mongo
+      port: 27017
+      targetPort: mongo

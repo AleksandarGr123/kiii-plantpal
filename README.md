@@ -37,6 +37,19 @@ the short commit SHA and `latest`.
 
 Required repository secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`.
 
+## Kubernetes
+
+Manifests are in [k8s/](k8s/) and everything runs in the `plantpal` namespace. Local cluster with k3d:
+
+```bash
+k3d cluster create plantpal --agents 1 -p "8081:80@loadbalancer"
+kubectl apply -f k8s/namespace.yaml
+cp k8s/mongodb-secret.example.yaml k8s/mongodb-secret.yaml   # then set real passwords
+kubectl apply -f k8s/
+```
+
+Real secrets (`k8s/*-secret.yaml`) are gitignored; only the `.example.yaml` templates are committed.
+
 ## Run locally without Docker
 
 Needs Node.js and a MongoDB running on `localhost:27017`.
@@ -65,6 +78,6 @@ Configuration (environment variables): `PORT` (default `5001`) and `MONGO_URI` (
 - [x] Dockerfiles
 - [x] Docker Compose
 - [x] CI pipeline → Docker Hub
-- [ ] Kubernetes: MongoDB StatefulSet + Secret/ConfigMap
+- [x] Kubernetes: MongoDB StatefulSet + Secret/ConfigMap
 - [ ] Kubernetes: Deployments, Services, Ingress
 - [ ] Demo in its own namespace
