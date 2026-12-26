@@ -50,11 +50,9 @@ sed -e "s/change-me-root/$(openssl rand -hex 16)/" -e "s/change-me-app/$(openssl
 
 kubectl apply -k k8s/
 kubectl -n plantpal get pods -w
-
-echo '127.0.0.1 plantpal.local' | sudo tee -a /etc/hosts
 ```
 
-Open http://plantpal.local:8081. The Ingress sends `/api` to the backend Service and everything else to the frontend Service.
+Open http://plantpal.localhost:8081. The Ingress sends `/api` to the backend Service and everything else to the frontend Service.
 
 To deploy a new version, set `newTag` in [k8s/kustomization.yaml](k8s/kustomization.yaml) to the short commit SHA of
 the pushed images and run `kubectl apply -k k8s/` again.

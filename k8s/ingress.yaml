@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: plantpal.local
+    - host: plantpal.localhost
       http:
         paths:
           - path: /api
