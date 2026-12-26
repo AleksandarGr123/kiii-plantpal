@@ -43,12 +43,24 @@ Manifests are in [k8s/](k8s/) and everything runs in the `plantpal` namespace. L
 
 ```bash
 k3d cluster create plantpal --agents 1 -p "8081:80@loadbalancer"
-kubectl apply -f k8s/namespace.yaml
-cp k8s/mongodb-secret.example.yaml k8s/mongodb-secret.yaml   # then set real passwords
-kubectl apply -f k8s/
+
+# create the real secret from the template, with random passwords
+sed -e "s/change-me-root/$(openssl rand -hex 16)/" -e "s/change-me-app/$(openssl rand -hex 16)/" \
+  k8s/mongodb-secret.example.yaml > k8s/mongodb-secret.yaml
+
+kubectl apply -k k8s/
+kubectl -n plantpal get pods -w
+
+echo '127.0.0.1 plantpal.local' | sudo tee -a /etc/hosts
 ```
 
-Real secrets (`k8s/*-secret.yaml`) are gitignored; only the `.example.yaml` templates are committed.
+Open http://plantpal.local:8081. The Ingress sends `/api` to the backend Service and everything else to the frontend Service.
+
+To deploy a new version, set `newTag` in [k8s/kustomization.yaml](k8s/kustomization.yaml) to the short commit SHA of
+the pushed images and run `kubectl apply -k k8s/` again.
+
+Use `-k`, not `-f`: the folder also contains the secret template. Real secrets (`k8s/*-secret.yaml`) are gitignored.
+Create the secret only once: MongoDB reads the passwords only when its volume is empty.
 
 ## Run locally without Docker
 
@@ -79,5 +91,5 @@ Configuration (environment variables): `PORT` (default `5001`) and `MONGO_URI` (
 - [x] Docker Compose
 - [x] CI pipeline → Docker Hub
 - [x] Kubernetes: MongoDB StatefulSet + Secret/ConfigMap
-- [ ] Kubernetes: Deployments, Services, Ingress
-- [ ] Demo in its own namespace
+- [x] Kubernetes: Deployments, Services, Ingress
+- [x] Demo in its own namespace

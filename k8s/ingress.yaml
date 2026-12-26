@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: plantpal
+  namespace: plantpal
+  labels:
+    app.kubernetes.io/part-of: plantpal
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: plantpal.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  name: http
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  name: http
