@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: plantpal
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/AleksandarGr123/kiii-plantpal.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: plantpal
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
