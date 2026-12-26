@@ -13,6 +13,6 @@ resources:
   - ingress.yaml
 images:
   - name: alekgr123/plantpal-backend
-    newTag: fb0a720
+    newTag: 2ad8b87
   - name: alekgr123/plantpal-frontend
-    newTag: fb0a720
+    newTag: 2ad8b87
