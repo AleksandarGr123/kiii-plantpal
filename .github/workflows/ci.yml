@@ -79,7 +79,8 @@ jobs:
           ref: main
 
       - name: Set the new image tag
-        run: sed -i "s/newTag:.*/newTag: ${GITHUB_SHA::7}/" k8s/kustomization.yaml
+        run: |
+          sed -i "s/newTag:.*/newTag: ${GITHUB_SHA::7}/" k8s/kustomization.yaml
 
       - name: Commit for Argo CD
         run: |
